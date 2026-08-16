@@ -1,0 +1,34 @@
+# PIC LED Controller via Visual Studio
+
+This project demonstrates how to control an LED connected to a PIC microcontroller using a Windows desktop application built in Visual Studio. 
+
+## Purpose
+
+The main purpose of this code is to establish serial communication (UART) between a PC and a PIC microcontroller to trigger an LED. It showcases three different visual conditions for the user interface to control the LED's blinking state.
+
+## The Three Visual Conditions
+
+1. **First Condition: Two Buttons**
+   Uses two separate buttons. Clicking the "Blink" button sends a command to blink the LED, and clicking the "Off" button stops it.
+
+2. **Second Condition: Radio Buttons**
+   Uses radio buttons for a toggle selection. Selecting the "Blink" radio button automatically starts the LED, and switching to the "Off" radio button stops it.
+
+3. **Third Condition: Checkbox and Button**
+   A two-step process. The user checks or unchecks the box for the desired state, but the command is only sent when the confirmation button is clicked.
+
+## Hardware Setup
+* PIC Microcontroller (programmed via the provided MPLAB folder)
+* LED and a Resistor
+* USB-to-Serial TTL Adapter (for PC communication)
+
+## How to Find Your COM Port (Windows)
+
+Before running the Visual Studio application, you need to ensure the correct COM port is set in the code. Here is how to find it:
+
+1. Plug your USB-to-Serial adapter into your computer.
+2. Press the **Windows Key**, type **Device Manager**, and press **Enter**.
+3. In the Device Manager window, look for the section named **Ports (COM & LPT)** and click the arrow to expand it.
+4. Look for your connected device (it will usually say something like "USB Serial Port", "Prolific", "CH340", or "CP210x"). 
+5. Note the COM number written in the parentheses next to it (for example, `COM3` or `COM5`).
+6. Open your Visual Studio project, go to `MainForm.cs`, and update the `SerialPort` line to match your specific COM port number.
